@@ -9,7 +9,7 @@ Adaptive noise learn workflow:
 1) Turn on Adaptive mode and keep it on (preferably)
 2) Tweak parameters
 
-What's the difference between Audacity's noise reduction tool?
+What's the difference with Audacity's noise reduction tool?
 -----
 The main difference is that this plugin is coded in order to apply the effect in real time. That sounds fancy but really is a limitation. When you apply any processing offline (not in real time) you have access to all the data at once and that is a big advantage in order to use much more complex schemes for a cleaner reduction. In real time you only have access small blocks of sound at a time. So what is gained using real time processing? You have instant feedback of what you are doing (that is not the case in Audacity Noise Reduction).
 
