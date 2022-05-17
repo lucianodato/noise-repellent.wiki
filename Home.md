@@ -18,7 +18,7 @@ Parameters explained
 * Whitening: Modifies the residual noise to be more like white noise. This takes into account that our ears do well discriminating sounds in white noise versus colored noise. Higher values will brighten the residual noise and will mask high frequency artifacts.
 * Learn noise profile: Enables the noise capture. Loop a section of the signal that has the noise you want to eliminate and enable it. Once a few second pass disable it and you'll start to hear the reduction.
 * Reset noise profile: Removes the noise profile previously learned.
-* Residual listen: To only hear the residual of the reduction. 
+* Residual listen: To only hear the residue of the reduction. This will be just the noise you are reducing and maybe some signal if you are going too far with the other patameters
 
 Advice for better reduction
 -----
