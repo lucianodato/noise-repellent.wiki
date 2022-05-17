@@ -1,13 +1,13 @@
 Usage
 -----
-Manual noise learn workflow:
+Manual plugin workflow:
 1) First select a portion of noise in your track of at least 1 second and loop it.
 2) Turn on learn noise profile for a bit (at least 4 or 5 loops).
 3) Once that's done turn it off and tweak parameters as you like.
 
-Adaptive noise learn workflow:
-1) Turn on Adaptive mode and keep it on (preferably)
-2) Tweak parameters
+Adaptive plugin workflow:
+1) Play the signal.
+2) Tweak parameters.
 
 Parameters explained
 -----
