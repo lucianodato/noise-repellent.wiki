@@ -35,7 +35,7 @@ For the adaptive plugin:
 * It's recommended to play with the reduction strength because those are estimated continuously and the algorithm used for that tends sometimes to overestimate them.
 * If the track you are processing does not have a long section of noise before the wanted signal starts cut some noise from an in-between section and extend the beginning a bit. This is to take into account the time that takes the algorithm to learn the noise. 
 
-For manual reduction:
+For the manual plugin:
 * If noise floor changes a bit over time it might be useful to use higher reduction strength.
 * Make sure that the section you select to learn the noise profile is noise only (no breaths or sustained notes or anything but noise)
 * The longer the section you select to learn the noise the better the reduction will sound.
