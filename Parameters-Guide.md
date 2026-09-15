@@ -1,131 +1,97 @@
 # Parameters Guide
 
-One section per control. Window layout is in [[Interface Tour]].
+Controls reference. Window layout is in [[Interface Tour]]. Starting point for most material: Reduction 12 dB, Threshold 0 dB, Smoothing 20–40%, Masking 100%, Whitening 0–15%, Aggressiveness 0.5.
 
-Starting point for most material: Reduction 12 dB, Threshold 0 dB, Smoothing 20–40%, Masking 100%, Whitening 0–15%, Aggressiveness 0.5.
+## Learn
 
-## Smoothing Method
+Captures a fixed noise profile from noise-only audio. Best suited to constant, continuous noise.
 
-![Smoothing method](images/smoothing-method.png)
+1. Loop the longest noise-only section you can find (ideally 1–2 s).
+2. Play, click `+ Learn` for 4–5 loops, click again to stop.
+3. Click `+ Learn` again on another noise-only section to accumulate it into the same profile.
 
-Four characters, none outranks the others. `Temporal`: fast, lowest CPU. `Patch-Based NLM`: texture and detail. `NLM + DFTT Refinement`: tonal and difficult material. `Collaborative BM3D`: smooth and steady noise. Switching is gapless and keeps the profile.
+### Tip
 
-## Learn Noise
+Your Learn selection should contain only noise — no voice, instrument, or room tone you want to keep. Silence at the start/end of a take or pauses between phrases work well.
 
-Part of the group shown below:
+## Adaptive mode
 
-![Noise profile](images/noise-profile.png)
+When enabled, the noise estimate follows the incoming audio instead of staying fixed. Works alone or on top of a learned profile. Good for changing noise: outdoor recordings, traffic, ocean, wandering hiss.
 
-Captures a static profile from noise-only audio. Click `+ Learn` again to accumulate another section into the same profile. Stop before mixing.
+* `SPP-MMSE` — voice and changing noise.
+* `Brandt` — steady hiss and fans.
+* `Martin` — slowly changing background.
 
-## Adaptive + method
+> **Note:** Adaptive costs more CPU than a fixed profile. For a stable, unchanging background, Manual Learn alone is cheaper and more predictable.
 
-Part of the group shown below:
+## Threshold (Broadband / Tonal)
 
-![Noise profile](images/noise-profile.png)
+Controls the amplitude separation of noise and useful signal levels.
 
-Continuous estimation. Works alone or on top of a learned profile. `SPP-MMSE`: voice and changing noise. `Brandt`: steady hiss and fans. `Martin`: slowly changing background.
+* Higher threshold reduces more noise, but also suppresses low-level signal detail.
+* Lower threshold preserves detail, but lets noise modulate with the signal. A good default is 0 dB.
 
-## Reset profile
+The Linked/Unlinked switch decides whether one knob drives everything (Linked) or Broadband and Tonal get separate nudges (Unlinked, −12 to +12 dB each). Unlinked tonal needs a learned profile so peaks can be detected.
 
-Part of the group shown below:
+### Tip
 
-![Noise profile](images/noise-profile.png)
+If the noise breathes in amplitude over time (traffic, record surface), raise Threshold a few dB to cover the louder moments. If details turn watery, drop Threshold 2–4 dB before touching Reduction.
 
-The `↺` button. Deletes the profile, returns to pass-through.
+## Reduction (Broadband / Tonal)
 
-## Delta (residual listen)
+Controls the desired amount of noise suppression in dB (0–40). Broadband covers hiss-like parts, Tonal covers hum, buzz and whistle only — e.g. reduce unpleasant buzz while leaving unobjectionable hiss.
 
-Part of the group shown below:
+Linked gives one master fader; Unlinked splits into Broadband + Tonal faders plus the Curve button underneath.
 
-![Delta Bypass](images/delta-bypass.png)
+> **Note:** Strong suppression also degrades low-level signal. Apply only as much as needed to make the noise unobjectionable.
 
-Solos what is being removed. Clearly audible voice or instrument = going too far.
+## Smoothing Method (Quality)
 
-## Bypass
+Selects the denoising character and CPU cost. Switching is gapless and keeps the profile.
 
-Part of the group shown below:
+* `Temporal` — fast, lowest CPU and latency. Best for live use and transients.
+* `Patch-Based NLM` — texture and detail preservation.
+* `NLM + DFTT Refinement` — tonal and difficult material.
+* `Collaborative BM3D` — smoothest on steady noise, highest CPU.
 
-![Delta Bypass](images/delta-bypass.png)
+## Artifact control (Smoothing / Masking / Whitening / TP)
 
-Click-free A/B with latency compensation. Engine keeps running so toggles never jump in time.
+**Smoothing (0–100%)** reduces musical-noise artifacts ("chirpy", "watery" bubbling) by smoothing gain across frames. Too much smears transients — enable TP to compensate.
 
-## Reduction toggle (Linked / Unlinked)
+**Transient Protection (TP)** freezes gain updates on transient bins so hits and consonants survive heavy smoothing. The indicator sits top-right of the display and is clickable.
 
-![Reduction toggle](images/reduction-toggle.png)
+**Masking Protect (0–100%)** is a psychoacoustic guard for quiet details: where noise is inaudible it backs off processing to preserve signal integrity. Leave at 100% unless noise leaks through, then lower slightly.
 
-Linked = one knob for everything. Unlinked = separate Broadband + Tonal faders. Unlinked tonal needs a learned profile to detect peaks.
+**Whitening (0–100%)** shapes the residual floor toward white noise instead of the original colored shape. At 0 the residue keeps the original spectrum; higher values sound more neutral. 10–30% hides artifacts nicely without detaching the background from the scene.
 
-## Reduction fader (Broadband)
+## Noise spectrum display
 
-![Reduction single](images/reduction-single.png)
+The center display shows, during playback and processing:
 
-Master amount, 0–40 dB. Lower until artifacts disappear.
-
-## Tonal Reduction fader
-
-![Reduction dual](images/reduction-dual.png)
-
-Right fader of the Unlinked pair. Hum and whistle only, 0–40 dB. Use it to de-hum without dulling the signal.
+* **Input** — spectrum of the incoming signal.
+* **Output** — spectrum of the denoised signal.
+* **Noise profile (orange)** — learned profile plus Threshold offset.
+* **Residual floor** — desired noise floor after denoising, shifted by the Reduction Curve.
+* **Tonal peaks** — markers over detected hum/whistle bins (Unlinked tonal acts here).
 
 ## Reduction Curve
 
-![Curve toggle](images/curve-toggle.png)
+Enables a per-frequency bias line (green, ±24 dB, up to 25 points): higher points reduce less in that region, lower points reduce more. For example, ease off below 150 Hz to protect body and push at 5–8 kHz for hiss. Double-click adds points, drag shapes them, `↺` flattens. The Smoothing slider interpolates between points.
 
-Enables the per-frequency bias line:
+## Delta / Bypass (monitoring)
 
-![Curve](images/reduction-curve.png)
+**Delta** solos what is being removed. Clearly audible voice or instrument in Delta means you are going too far.
 
-Green line, ±24 dB. Double-click adds points, drag shapes them, `↺` flattens. Example: less below 150 Hz to protect body, more at 5–8 kHz for hiss.
+**Bypass** is a click-free A/B with latency compensation. The engine keeps running so toggles never jump in time.
 
-## Threshold toggle (Linked / Unlinked)
+## Reset
 
-![Threshold toggle](images/threshold-toggle.png)
+The `↺` button deletes the profile and returns to pass-through. Frame Size / Low Latency changes also rebuild the engine and clear the profile by design — re-learn afterwards.
 
-Same link logic as Reduction, independent switch: separate Broadband vs Tonal detection nudge.
+## Advanced settings
 
-## Threshold fader (Broadband)
+**Frame Size (Options menu `▼`, 23/32/46/64/93 ms)** trades time vs frequency resolution. 23–32 ms reacts faster and smears transients less; 46 ms is the default; 64–93 ms resolves hum harmonics better. Re-learn the profile after changing it.
 
-![Threshold single](images/threshold-single.png)
+**Low Latency (~11 ms)** locks to Temporal for live use. Re-learn after toggling.
 
-Shifts the whole noise floor −12 to +12 dB. Up = more aggressive. If details get watery, drop this 2–4 dB before touching Reduction.
-
-## Tonal Threshold fader
-
-![Threshold dual](images/threshold-dual.png)
-
-Right fader of the Unlinked pair. Separate nudge for hum peaks only.
-
-## Smoothing
-
-![Smoothing](images/adv-smoothing.png)
-
-0–100%. Removes bubbling and musical-noise artifacts across frames. Too much blurs transients — enable TP.
-
-## Transient Protection (TP)
-
-![TP](images/tp-led.png)
-
-Freezes gain updates on transient bins so smoothing doesn't smear hits and consonants.
-
-## Masking Protect
-
-![Masking](images/adv-masking.png)
-
-0–100%. Psychoacoustic guard for quiet details. Leave at 100% unless noise leaks through, then lower slightly.
-
-## Whitening
-
-![Whitening](images/adv-whitening.png)
-
-0–100%. Reshapes leftover noise toward white instead of colored. 10–30% hides artifacts nicely.
-
-## Aggressiveness
-
-![Aggressiveness](images/adv-aggressiveness.png)
-
-−1 to +1. Which statistic of the learned noise to use: −1 Median (safest), 0 Mean (neutral), +1 Mean + 2σ (most aggressive). Live while stopped — the orange profile moves as you drag.
-
-## Options menu (Frame Size / Low Latency)
-
-Top-left `▼`. Frame Size 23/32/46/64/93 ms: 23–32 for transients, 46 default, 64–93 for hum resolution. Low Latency ~11 ms: live use, locks to Temporal. Both rebuild the engine and clear the profile — re-learn afterwards.
+**Aggressiveness (−1 to +1)** selects which statistic of the learned noise to use: −1 Median (safest), 0 Mean (neutral), +1 Mean + 2σ (most aggressive). Live while stopped — the orange profile moves as you drag.

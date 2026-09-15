@@ -2,10 +2,17 @@
 
 Recipes and fixes. Definitions live in [[Parameters Guide]].
 
+## Tips for learning noise profiles
+
+* Before learning, find the longest section containing *only* the noise (ideally 1–2 s, 4–5 loops). Check Delta afterwards: residue should be noise, not signal.
+* Your selection must exclude anything you want to keep. Heads/tails of a take or pauses between phrases are ideal.
+* Can't find enough isolated noise? Accumulate: click `+ Learn` on one noise-only pocket, stop, then click `+ Learn` again on another pocket — sections combine into one profile.
+* If the background drifts over time, prefer Adaptive (or Hybrid: Manual snapshot + Adaptive refinement) over pushing Threshold ever higher.
+
 ## Recipes
 
 * **Voice + fan/hiss:** Manual Learn, Temporal or BM3D, Reduction 10–14 dB, Smoothing 20–40%, Whitening ~15%.
-* **Guitar amp hum:** Manual Learn, Unlink Reduction + Threshold, NLM + DFTT, higher Tonal Reduction, lower Broadband. Curve: dip below 100 Hz.
+* **Guitar amp hum:** Manual Learn, Unlink Reduction + Threshold, NLM + DFTT, higher Tonal Reduction, lower Broadband. Curve: ease off below 100 Hz.
 * **No silence to learn:** Adaptive SPP-MMSE standalone, Aggressiveness ~0.5, Masking 100%.
 * **Drums smeared:** frame 23/32 ms, lower Smoothing, TP ON.
 
