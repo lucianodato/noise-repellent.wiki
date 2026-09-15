@@ -1,49 +1,67 @@
 # Interface Tour
 
-## Top bar
+Map of the window. Meanings and values live in [[Parameters Guide]].
+
+## 1. Top bar — method, profile, monitoring
 
 ![Smoothing method](images/smoothing-method.png)
-**Smoothing Method** — pick by material, none is "better": `Temporal` (fast/low CPU), `Patch-Based NLM` (texture/detail), `NLM + DFTT` (tonal/difficult), `BM3D` (smooth/steady). Switching is gapless, profile is kept.
+Left: smoothing-method selector.
 
 ![Noise profile](images/noise-profile.png)
-**Noise Profile** — `Learn Noise` captures (click `+ Learn` again to accumulate another section). `Adaptive` tracks continuously, alone or on top of Learn. `↺` clears back to pass-through.
+Center: Learn / Adaptive / Reset profile buttons.
 
 ![Delta Bypass](images/delta-bypass.png)
-**Delta** solos what you're removing — if you hear clear voice in it, back off. **Bypass** is click-free A/B.
+Right: Delta and Bypass buttons.
 
-## Middle: visualizer
+## 2. Center — visualizer
 
 ![Legend](images/visualizer-legend.png)
-Dark blue = Input, orange = Noise Profile, light blue = Output.
+Legend for the three spectrum lines.
 
 ![Tonal peaks](images/tonal-peaks.png)
-Red labels = detected hum/resonance peaks. Only shown when Unlinked + a profile is learned.
+Detected tonal-peak markers overlay.
 
 ![TP](images/tp-led.png)
-**TP** = Transient Protection. Click to freeze reduction on hits/consonants so smoothing doesn't smear them.
+Transient-protection indicator (top-right of the spectrum). Clickable.
 
-Full views:
+Full states:
 
-![Tonal view](images/overview-tonal.png)
-![Curve view](images/overview-curve.png)
+![No profile](images/overview-basic.png)
+![Learned tonal profile](images/overview-tonal.png)
+![Curve enabled](images/overview-curve.png)
 
-## Left / Right faders
+## 3. Left — reduction faders
 
-![Reduction](images/reduction-unlinked.png)
-**Reduction (left, 0–40 dB)** — how much to turn noise down.
+![Reduction toggle](images/reduction-toggle.png)
+Linked/Unlinked switch on top.
 
-![Threshold](images/threshold-unlinked.png)
-**Threshold (right, -12 to +12 dB)** — shifts detection. Up = more aggressive.
+![Reduction single](images/reduction-single.png)
+Single-fader (Linked) state.
 
-`Linked` = one knob. `Unlinked` = separate `BROADBAND` + `TONAL` faders — de-hum without dulling voice. Tonal needs a learned profile.
+![Reduction dual](images/reduction-dual.png)
+Dual-fader (Unlinked) state with Curve button underneath.
 
-![Curve toggle](images/curve-toggle.png)
-`Curve` button enables the per-frequency bias line:
+## 4. Right — threshold faders
 
-![Curve](images/reduction-curve.png)
-Green line. Double-click adds points, drag to shape (e.g. less below 150 Hz, more at 5–8 kHz), `↺` flattens. `ADVANCED ▼` opens the bottom panel.
+![Threshold toggle](images/threshold-toggle.png)
+Linked/Unlinked switch on top.
 
-## Options menu (top-left ▼)
+![Threshold single](images/threshold-single.png)
+Single-fader (Linked) state.
 
-* `Frame Size 23/32/46/64/93 ms`: 23–32 for drums/transients, 46 default, 64–93 for hum. Changing it clears the profile — re-learn.
-* `Low Latency ~11 ms`: live/jam use. Locks to Temporal, clears profile, installs safe defaults.
+![Threshold dual](images/threshold-dual.png)
+Dual-fader (Unlinked) state with Advanced toggle underneath.
+
+## 5. Bottom — advanced strip
+
+Four horizontal sliders, left to right:
+
+![Smoothing](images/adv-smoothing.png)
+![Masking](images/adv-masking.png)
+![Whitening](images/adv-whitening.png)
+![Aggressiveness](images/adv-aggressiveness.png)
+
+## 6. Footer — hint and status
+
+![Status](images/status-bar.png)
+Bottom-right status readout. Bottom-left shows the contextual hint for the next step.
